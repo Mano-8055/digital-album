@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { applyPageCustomization, splitTypographyProps, usePageTypography, type LandingPageCustomization } from "./pageTypography";
 
-const SANDBOX = "allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts";
+const SANDBOX = "allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation";
 
 export type LandingPageFrameProps = {
   className?: string;
