@@ -369,10 +369,144 @@ button{font:inherit}
   transition:opacity .4s ease;
 }
 .sb-hint.gone{opacity:0}
+
+/* ---- onboarding turn cue ---- */
+.sb-turn-cue{
+  position:absolute;top:50%;right:0;
+  transform:translateY(-50%) translateX(calc(100% + 18px));
+  display:flex;flex-direction:row;align-items:center;gap:10px;
+  pointer-events:none;z-index:100;
+  opacity:0;
+  transition:opacity .4s ease,transform .4s ease;
+  background:rgba(247,244,235,.92);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  border:1px solid rgba(92,83,70,.18);
+  border-radius:999px;
+  padding:10px 14px 10px 12px;
+  white-space:nowrap;
+}
+.sb-turn-cue.visible{opacity:1}
+.sb-turn-cue.dismissed{opacity:0;pointer-events:none}
+.sb-turn-cue__icon{
+  width:18px;height:18px;color:#5C5346;flex-shrink:0;
+  animation:turnCueTap 2.2s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+.sb-turn-cue__icon .ripple{
+  animation:turnCueRipple 2.2s ease-out infinite;
+  transform-origin:50% 50%;
+}
+.sb-turn-cue__icon .tap-hand{
+  animation:turnCueNudge 2.2s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+.sb-turn-cue__label{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:#5C5346;white-space:nowrap;line-height:1;
+  font-weight:400;
+}
+@keyframes turnCueTap{
+  0%, 100%{transform:translateX(0)}
+  12%{transform:translateX(-4px)}
+  24%{transform:translateX(4px)}
+  36%{transform:translateX(0)}
+}
+@keyframes turnCueRipple{
+  0%{opacity:.55;stroke-dashoffset:0;r:3}
+  55%{opacity:0;stroke-dashoffset:65;r:22}
+  100%{opacity:0;stroke-dashoffset:65;r:22}
+}
+@keyframes turnCueNudge{
+  0%, 100%{transform:translateX(0) rotate(0deg)}
+  16%{transform:translateX(-5px) rotate(-4deg)}
+  28%{transform:translateX(5px) rotate(2deg)}
+  40%{transform:translateX(0) rotate(0deg)}
+}
+@media (max-width:640px){
+  .sb-turn-cue{
+    top:auto;bottom:16px;left:50%;right:auto;
+    transform:translateX(-50%) translateY(8px);
+    padding:10px 14px;gap:8px;
+  }
+  .sb-turn-cue.visible{transform:translateX(-50%) translateY(0);opacity:1}
+  .sb-turn-cue.dismissed{transform:translateX(-50%) translateY(-8px);opacity:0}
+  .sb-turn-cue__icon{width:20px;height:20px}
+  .sb-turn-cue__label{font-size:10px;letter-spacing:.12em}
+}
+@media (pointer:coarse){
+  .sb-turn-cue__label{display:none}
+}
+
+/* ---- right arrow tap hint ---- */
+.sb-arrow-hint{
+  position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+  pointer-events:none;z-index:100;
+  opacity:0;transform:translateY(-50%) translateX(8px);
+  transition:opacity .4s ease,transform .4s ease;
+  background:rgba(247,244,235,.92);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  border:1px solid rgba(92,83,70,.18);
+  border-radius:999px;
+  padding:8px 12px 8px 10px;
+}
+.sb-arrow-hint.visible{opacity:1;transform:translateY(-50%) translateX(0)}
+.sb-arrow-hint.dismissed{opacity:0;transform:translateY(-50%) translateX(-8px);pointer-events:none}
+.sb-arrow-hint__icon{
+  width:20px;height:20px;color:#5C5346;flex-shrink:0;
+  animation:arrowHintTap 2.2s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+.sb-arrow-hint__icon .sb-arrow-hint__ripple{
+  animation:arrowHintRipple 2.2s ease-out infinite;
+  transform-origin:50% 50%;
+}
+.sb-arrow-hint__icon .sb-arrow-hint__hand{
+  animation:arrowHintNudge 2.2s ease-in-out infinite;
+  transform-origin:50% 50%;
+}
+.sb-arrow-hint__label{
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#5C5346;white-space:nowrap;line-height:1;
+  font-weight:400;
+}
+@keyframes arrowHintTap{
+  0%, 100%{transform:translateX(0)}
+  12%{transform:translateX(-4px)}
+  24%{transform:translateX(4px)}
+  36%{transform:translateX(0)}
+}
+@keyframes arrowHintRipple{
+  0%{opacity:.55;stroke-dashoffset:0;r:4}
+  55%{opacity:0;stroke-dashoffset:70;r:24}
+  100%{opacity:0;stroke-dashoffset:70;r:24}
+}
+@keyframes arrowHintNudge{
+  0%, 100%{transform:translateX(0) rotate(0deg)}
+  16%{transform:translateX(-5px) rotate(-4deg)}
+  28%{transform:translateX(5px) rotate(2deg)}
+  40%{transform:translateX(0) rotate(0deg)}
+}
+@media (max-width:640px){
+  .sb-arrow-hint{
+    right:44px;left:auto;
+    transform:translateY(-50%) translateX(0);
+    padding:8px 10px;gap:6px;
+  }
+  .sb-arrow-hint.visible{transform:translateY(-50%) translateX(0);opacity:1}
+  .sb-arrow-hint.dismissed{transform:translateY(-50%) translateX(-8px);opacity:0}
+  .sb-arrow-hint__icon{width:22px;height:22px}
+  .sb-arrow-hint__label{font-size:9px;letter-spacing:.1em}
+}
+@media (pointer:coarse){
+  .sb-arrow-hint__label{display:none}
+}
+
 .sb-wrap.intro .sb-full img,.sb-wrap.intro .sb-half-img{filter:url(#sb-mblur-1)}
 .sb-wrap.intro.b2 .sb-full img,.sb-wrap.intro.b2 .sb-half-img{filter:url(#sb-mblur-2)}
 .sb-wrap.intro .sb-caption{animation:none}
 .sb-wrap.intro .sb-caption.cap-out{display:none}
+
 @media (max-width:640px){
   .hero-kicker{font-size:10.5px;letter-spacing:.16em}
   .sb-wrap{width:100vw;margin-inline:calc(50% - 50vw)}
@@ -503,6 +637,16 @@ button{font:inherit}
         <button class="sb-arrow right" id="sbRight" aria-label="next page">
           <svg viewBox="0 0 14 44" width="14" height="44" fill="none" aria-hidden="true"><polyline points="3,3 11,22 3,41" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <div class="sb-arrow-hint" id="sbRightHint" aria-hidden="true">
+          <svg class="sb-arrow-hint__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle class="sb-arrow-hint__ripple" cx="24" cy="16" r="4" stroke-dasharray="25 75" stroke-dashoffset="0" fill="none" opacity="0"/>
+            <g class="sb-arrow-hint__hand" transform="translate(16 16)">
+              <path d="M-6 3 C-6 -1 1 -3 8 0 C12 2 14 7 10 11 C6 11 3 14 1 9" fill="none"/>
+              <path d="M2 0 L5 -5 M2 0 L-1 -4" fill="none"/>
+            </g>
+          </svg>
+          <span class="sb-arrow-hint__label">TAP TO TURN</span>
+        </div>
       </div>
       <div class="sb-captions" id="sbCaptions"></div>
       <div class="sb-tools" role="group" aria-label="view controls">
@@ -511,6 +655,23 @@ button{font:inherit}
         <button class="tool" id="zIn" aria-label="zoom in"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.6" cy="8.6" r="5.6"/><path d="M12.8 12.8 17.4 17.4M6.2 8.6h4.8M8.6 6.2v4.8"/></svg></button>
         <span class="tool-sep" aria-hidden="true"></span>
         <button class="tool" id="loupeBtn" aria-label="magnifier" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8.8" cy="8.8" r="5.8"/><path d="M13 13l4.4 4.4"/><path d="M6.4 7.2a3.2 3.2 0 0 1 2.4-1.4" opacity=".55"/></svg></button>
+      </div>
+      <div class="sb-turn-cue" id="sbTurnCue" aria-hidden="true">
+        <svg class="sb-turn-cue__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle class="ripple" cx="24" cy="8" r="3" stroke-dasharray="18 65" stroke-dashoffset="0" fill="none" opacity="0"/>
+          <g class="tap-hand" transform="translate(16 16)">
+            <!-- Hand silhouette: palm + fingers curled for tap -->
+            <path d="M-7 2 C-7 -2 0 -4 7 -1 C11 1 13 5 9 9 C5 9 2 12 0 7" fill="none"/>
+            <!-- Index finger extended for tap -->
+            <path d="M1 -1 L3 -6 M1 -1 L-2 -5" fill="none"/>
+            <!-- Swipe motion lines -->
+            <g class="swipe-lines" opacity="0.6">
+              <path d="M-10 6 L-14 2" stroke-width="1.2"/>
+              <path d="M-10 2 L-14 -2" stroke-width="1"/>
+            </g>
+          </g>
+        </svg>
+        <span class="sb-turn-cue__label">TAP OR SWIPE TO TURN</span>
       </div>
       <p class="sb-hint" id="sbHint">Drag the page to turn · Drag the glass across it</p>
     </div>
@@ -568,7 +729,7 @@ const PAGES=[
   {file:'botanic-gardens.png',    title:'CHAPTER IX • FOREVER &amp; ALWAYS', place:'TOGETHER ALWAYS'}
 ];
 PAGES.forEach(p=>p.url=DIR+p.file);
-const M=PAGES.length, LAND=6;
+const M=PAGES.length;
 
 const wrap=document.getElementById('sbWrap');
 const stage=document.getElementById('sbStage');
@@ -1024,7 +1185,7 @@ function marks(){
   plateList.querySelectorAll('.plate').forEach((b,i)=>b.setAttribute('aria-current',i===cur?'true':'false'));
 }
 
-/* ---------------------------------------------------------- the riffle */
+/* ---------------------------------------------------------- the riffle (intro page-flip sequence) */
 let riffle=null,riffleAt=0,introOn=false;
 function endIntro(){
   introOn=false;wrap.classList.remove('intro','b2');
@@ -1042,15 +1203,83 @@ function riffleStep(){
 }
 function startIntro(){
   const coarse=matchMedia('(max-width: 640px), (pointer: coarse)').matches;
-  if(coarse||REDUCED||Q.has('nointro')){idx=LAND;paint();return;}
-  const steps=M+LAND;
+  if(coarse||REDUCED||Q.has('nointro')){idx=0;paint();return;}
+  const steps=M;
   riffle=[];
   for(let r=0;r<steps;r++){
     const bell=Math.sin(Math.PI*(r/(steps-1)));
     riffle.push({bell:bell,dur:0.26-0.19*bell});
   }
   riffleAt=0;introOn=true;wrap.classList.add('intro');
+  idx=0; // Start from Chapter I
+  paint();
   riffleStep();
+}
+
+/* ------------------------------------------------------------- onboarding turn cue — show once, dismiss on first turn */
+function initTurnCue(){
+  const cue=document.getElementById('sbTurnCue');
+  const arrowHint=document.getElementById('sbRightHint');
+  if(!cue||!arrowHint)return;
+  let hasTurned=false;
+
+  function showCue(){
+    if(hasTurned)return;
+    cue.classList.add('visible');
+    arrowHint.classList.add('visible');
+  }
+  function dismissCue(){
+    if(hasTurned)return;
+    hasTurned=true;
+    cue.classList.remove('visible');
+    cue.classList.add('dismissed');
+    arrowHint.classList.remove('visible');
+    arrowHint.classList.add('dismissed');
+  }
+
+  /* Listen for any page turn interaction */
+  function onTurnInteraction(){
+    dismissCue();
+  }
+
+  /* Attach to all turn triggers */
+  const leftArrow=document.getElementById('sbLeft');
+  const rightArrow=document.getElementById('sbRight');
+  if(leftArrow)leftArrow.addEventListener('click',onTurnInteraction,{once:true});
+  if(rightArrow)rightArrow.addEventListener('click',onTurnInteraction,{once:true});
+
+  /* Also listen for drag/tap commits on the stage */
+  const originalCommit=commit;
+  commit=function(){
+    onTurnInteraction();
+    return originalCommit.apply(this,arguments);
+  };
+
+  /* Keyboard arrows */
+  addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      onTurnInteraction();
+    }
+  },{once:true});
+
+  /* Show immediately on load */
+  showCue();
+
+  /* Hide during intro riffle */
+  const originalStartIntro=startIntro;
+  startIntro=function(){
+    cue.classList.remove('visible');
+    arrowHint.classList.remove('visible');
+    return originalStartIntro.apply(this,arguments);
+  };
+  const originalEndIntro=endIntro;
+  endIntro=function(){
+    if(!hasTurned){
+      cue.classList.add('visible');
+      arrowHint.classList.add('visible');
+    }
+    return originalEndIntro.apply(this,arguments);
+  };
 }
 
 /* ------------------------------------------------------------- device notice — auto-hide after 5s */
@@ -1088,7 +1317,8 @@ function initDeviceNotice(){
 /* ------------------------------------------------------------- boot */
 (async function boot(){
   initDeviceNotice();
-  idx=Q.has('shot')?(parseInt(Q.get('shot'),10)||0)%M:0;
+  initTurnCue();
+  idx=0; // Always start on Chapter I (index 0)
   paint();applyView();
   await Promise.all(PAGES.map(p=>{
     const im=new Image();im.src=p.url;
